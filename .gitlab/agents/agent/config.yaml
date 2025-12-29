@@ -1,0 +1,35 @@
+# GitLab Kubernetes Agent Configuration
+# This file configures the GitLab Agent for Kubernetes integration
+#
+# IMPORTANT: Replace 'username/autodevops' with your actual GitLab project path
+# Example: if your project is at https://gitlab.com/myuser/my-app
+# then use 'myuser/my-app' as the id
+
+# CI/CD Workflow configuration
+# Allows the agent to be used in CI/CD pipelines for deployment
+ci_access:
+  # Projects that can use this agent for CI/CD
+  projects:
+    # Replace with your GitLab group/project path
+    - id: username/autodevops  # Change this to your project path
+
+# Optional: User access for kubectl through GitLab
+user_access:
+  projects:
+    - id: username/autodevops  # Change this to your project path
+
+# Optional: GitOps configuration (for pull-based deployments)
+# Uncomment to enable GitOps mode
+# gitops:
+#   manifest_projects:
+#     - id: username/kubernetes-manifests
+#       default_namespace: default
+#       paths:
+#         - glob: '/**/*.yaml'
+
+# Optional: Observability configuration
+# observability:
+#   logging:
+#     level: info
+#   tracing:
+#     enabled: false

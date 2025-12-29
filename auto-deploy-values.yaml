@@ -1,0 +1,115 @@
+# Auto DevOps Helm Values Configuration
+# This file customizes the Auto DevOps deployment
+# Place in project root as 'auto-deploy-values.yaml'
+
+# Container configuration
+image:
+  pullPolicy: IfNotPresent
+
+# Service configuration
+service:
+  enabled: true
+  type: ClusterIP
+  # Container port your application listens on
+  internalPort: 5000
+  # External port exposed by the service
+  externalPort: 5000
+
+# Ingress configuration
+ingress:
+  enabled: true
+  # TLS configuration (Auto DevOps can auto-provision with Let's Encrypt)
+  tls:
+    enabled: false
+    # secretName: auto-deploy-tls
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m"
+    nginx.ingress.kubernetes.io/proxy-connect-timeout: "30"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "30"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "30"
+
+# Deployment configuration
+replicaCount: 2
+
+# Resource limits and requests
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+# Liveness probe configuration
+livenessProbe:
+  enabled: true
+  path: /health
+  initialDelaySeconds: 15
+  periodSeconds: 10
+  timeoutSeconds: 3
+  successThreshold: 1
+  failureThreshold: 3
+
+# Readiness probe configuration
+readinessProbe:
+  enabled: true
+  path: /ready
+  initialDelaySeconds: 5
+  periodSeconds: 5
+  timeoutSeconds: 3
+  successThreshold: 1
+  failureThreshold: 3
+
+# Pod disruption budget
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+# Horizontal Pod Autoscaler
+hpa:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+  # targetMemoryUtilizationPercentage: 70
+
+# Environment variables
+env:
+  NODE_ENV: production
+  # Add custom environment variables here
+  # DATABASE_URL: "postgresql://..."
+
+# Secrets (referenced from Kubernetes secrets)
+# secrets:
+#   - name: database-credentials
+#     key: password
+#     env: DATABASE_PASSWORD
+
+# Node selector for pod placement
+nodeSelector: {}
+
+# Tolerations for pod scheduling
+tolerations: []
+
+# Affinity rules
+affinity: {}
+
+# PostgreSQL (Auto DevOps can provision)
+postgresql:
+  enabled: false
+  # postgresqlDatabase: app_production
+  # postgresqlUsername: app
+
+# Rollout strategy
+strategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxSurge: 1
+    maxUnavailable: 0
+
+# Service account
+serviceAccount:
+  create: true
+  # name: ""
+  # annotations: {}

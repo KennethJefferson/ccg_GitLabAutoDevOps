@@ -1,0 +1,72 @@
+# GitLab Auto DevOps CI/CD Configuration
+# This file enables Auto DevOps pipeline for automatic build, test, and deployment
+
+# Include the Auto DevOps template
+# This single line enables the entire Auto DevOps pipeline
+include:
+  - template: Auto-DevOps.gitlab-ci.yml
+
+# Optional: Override default variables
+variables:
+  # Kubernetes namespace for deployment
+  KUBE_NAMESPACE: "default"
+
+  # Auto DevOps domain (set via CI/CD variables)
+  # AUTO_DEVOPS_DOMAIN: "${KUBE_INGRESS_BASE_DOMAIN}"
+
+  # Deployment strategy options:
+  # - continuous: Deploy to production on every push to default branch
+  # - timed: Deploy at specific times
+  # - manual: Require manual approval for production
+  STAGING_ENABLED: "true"
+  INCREMENTAL_ROLLOUT_MODE: "manual"
+
+  # Replica configuration
+  # REPLICAS: "2"
+  # PRODUCTION_REPLICAS: "3"
+
+  # Database settings (if using PostgreSQL)
+  # POSTGRES_ENABLED: "false"
+
+  # Performance testing
+  # DAST_DISABLED: "true"
+  # PERFORMANCE_DISABLED: "true"
+
+# Optional: Custom stages (uncomment to extend)
+# stages:
+#   - build
+#   - test
+#   - review
+#   - dast
+#   - staging
+#   - canary
+#   - production
+#   - incremental rollout 10%
+#   - incremental rollout 25%
+#   - incremental rollout 50%
+#   - incremental rollout 100%
+#   - performance
+#   - cleanup
+
+# Optional: Override build job
+# build:
+#   variables:
+#     DOCKER_DRIVER: overlay2
+#   before_script:
+#     - echo "Custom build preparation"
+
+# Optional: Override test job
+# test:
+#   variables:
+#     NODE_ENV: test
+#   before_script:
+#     - echo "Running tests..."
+
+# Optional: Custom production deployment
+# production:
+#   environment:
+#     name: production
+#     url: https://app.${KUBE_INGRESS_BASE_DOMAIN}
+#   when: manual
+#   only:
+#     - main

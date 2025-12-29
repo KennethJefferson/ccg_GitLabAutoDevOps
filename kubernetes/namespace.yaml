@@ -1,0 +1,42 @@
+# Kubernetes Namespace Definitions for Auto DevOps
+# These namespaces are typically used in Auto DevOps deployments
+
+---
+# Production namespace
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: production
+  labels:
+    app.kubernetes.io/name: production
+    app.kubernetes.io/managed-by: gitlab-auto-devops
+
+---
+# Staging namespace
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: staging
+  labels:
+    app.kubernetes.io/name: staging
+    app.kubernetes.io/managed-by: gitlab-auto-devops
+
+---
+# Review apps namespace (for merge request environments)
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: review
+  labels:
+    app.kubernetes.io/name: review
+    app.kubernetes.io/managed-by: gitlab-auto-devops
+
+---
+# Canary deployment namespace
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: canary
+  labels:
+    app.kubernetes.io/name: canary
+    app.kubernetes.io/managed-by: gitlab-auto-devops

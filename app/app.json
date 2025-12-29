@@ -1,0 +1,31 @@
+{
+  "name": "gitlab-autodevops-demo",
+  "description": "GitLab Auto DevOps demonstration application",
+  "repository": "https://gitlab.com/username/autodevops",
+  "keywords": [
+    "node",
+    "express",
+    "gitlab",
+    "auto-devops"
+  ],
+  "env": {
+    "NODE_ENV": {
+      "description": "Node environment (development, staging, production)",
+      "value": "production"
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "standard-1X"
+    }
+  },
+  "addons": [],
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ],
+  "stack": "heroku-22",
+  "success_url": "/"
+}
